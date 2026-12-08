@@ -1,65 +1,48 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#F2F2F7',
+    card: '#FFFFFF',
+    border: '#E5E5EA',
+    text: '#111114',
+    muted: '#6B6B73',
+    primary: '#2F6BFF',
+    onPrimary: '#FFFFFF',
+    success: '#1E9E5A',
+    error: '#D93B3B',
+    info: '#2F6BFF',
+    code: '#F4F4F7',
   },
   dark: {
-    text: '#ffffff',
     background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    card: '#1C1C1E',
+    border: '#2C2C2E',
+    text: '#F5F5F7',
+    muted: '#9A9AA1',
+    primary: '#5B8CFF',
+    onPrimary: '#FFFFFF',
+    success: '#3CCB7F',
+    error: '#FF6B6B',
+    info: '#5B8CFF',
+    code: '#111113',
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type Theme = (typeof Colors)['light' | 'dark'];
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const;
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+export const Radius = { sm: 8, md: 12 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const MonoFont = Platform.select({ ios: 'Menlo', default: 'monospace' });
+
+/**
+ * Returns the color palette for the current system color scheme.
+ *
+ * @returns { Theme } Light or dark palette.
+ * ----------------------------------------------------------------
+ */
+export function useTheme(): Theme {
+  return useColorScheme() === 'dark' ? Colors.dark : Colors.light;
+}
